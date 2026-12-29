@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0a0d">
+<title>Twenty-six rooms · The Existentialist’s Rubric</title>
+<style>
+:root{color-scheme:dark;--gold:#e1c497;--cream:#f7efe0;--soft:#bfb9ad;--fine:#f3e3c626;--serif:Georgia, 'Times New Roman', serif}
+*{box-sizing:border-box}
+body{margin:0;background:#0a0a0d;color:var(--cream);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+header,main,footer{max-width:1520px;width:91%;margin:auto}
+a{color:inherit;text-decoration:none}
+a,button{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:2px solid #f5d595;outline-offset:5px}
+header,footer,aside,nav,.mast,.brand,.play,.footlink{display:flex;align-items:center}
+header,footer,aside,.mast{justify-content:space-between}
+header{height:88px;border-bottom:1px solid var(--fine)}
+.brand{font:normal 20px/1.25 var(--serif);letter-spacing:-.035em;gap:14px}
+.brand svg{height:35px}
+.play,.footlink{white-space:nowrap;color:var(--gold);gap:14px;font-size:14px}
+.play span,.footlink span{font:24px var(--serif)}
+.play:hover,.footlink:hover{color:var(--cream)}
+.mast{padding:clamp(38px,4.9vw,80px) 0 29px;align-items:baseline;gap:32px;flex-wrap:wrap}
+h1{font:normal clamp(50px,6.18vw,98px)/1.03 var(--serif);letter-spacing:-.056em;margin:0}
+h1 em{color:var(--gold);font-weight:normal}
+.mast p{font:italic clamp(16px,1.42vw,20px)/1.48 var(--serif);color:var(--soft);margin:0}
+aside{position:sticky;top:0;z-index:2;background:#0a0a0df7;border-bottom:1px solid var(--fine);margin:0 0 28px;min-height:54px;backdrop-filter:blur(8px)}
+nav{gap:clamp(23px,2.7vw,44px)}
+button{position:relative;background:none;color:#aca99f;appearance:none;border:none;padding:15px 1px;line-height:1.5;cursor:pointer;font:inherit}
+button[aria-pressed=true],button:hover{color:var(--cream)}
+button[aria-pressed=true]::after{content:"";position:absolute;bottom:-1px;inset-inline:0;height:2px;background:var(--gold)}
+output,.num,.faces{font:500 11px/1.4 'SFMono-Regular',Menlo,monospace;text-transform:uppercase;letter-spacing:.132em;font-variant-numeric:tabular-nums}
+output{color:var(--soft);text-align:right}
+#shelves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px clamp(17px,2vw,33px)}
+article a{display:block}
+figure{margin:0;position:relative;aspect-ratio:10/7;overflow:hidden;background:#15151a}
+figure span{position:absolute;bottom:14px;right:14px;height:40px;width:40px;border-radius:50%;background:#0a0a0dd4;color:#fff1d5;display:grid;place-items:center;font:21px var(--serif);opacity:0;transition:opacity .24s,transform .24s;transform:translateY(5px)}
+img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .63s cubic-bezier(.2,.57,.4,1)}
+article a:is(:hover,:focus-visible) img{transform:scale(1.047)}
+article a:is(:hover,:focus-visible) figure span{opacity:1;transform:none}
+article a:is(:hover,:focus-visible) h2{color:var(--gold)}
+label,.num{color:var(--gold)}
+.caption{display:flex;align-items:baseline;gap:14px;padding-top:15px}
+h2{font:400 clamp(22px,1.95vw,30px)/1.08 var(--serif);letter-spacing:-.033em;margin:0;text-wrap:balance}
+.by{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:3px 14px;margin-top:8px;margin-left:30px;color:#b2aca4;font-size:14px}
+.faces{color:#928b81;font-size:10px;letter-spacing:.08em}
+footer{margin-top:72px;padding:28px 0 38px;border-top:1px solid var(--fine);color:var(--soft);font:italic 17px var(--serif);gap:18px}
+footer a{font:14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;white-space:nowrap}
+@media(min-width:1500px){#shelves{grid-template-columns:repeat(4,minmax(0,1fr))}h2{font-size:25px}}
+@media(max-width:1000px){#shelves{grid-template-columns:repeat(2,minmax(0,1fr))}.mast{gap:16px;flex-direction:column;padding-bottom:20px}.brand{font-size:19px}.faces{font-size:9px}.caption{gap:12px}.by{margin-left:28px}}
+@media(max-width:620px){header{height:70px}.brand{font-size:17px;gap:8px;max-width:64%}.brand svg{flex:none;height:28px}.play{gap:6px;font-size:13px}.mast{padding:34px 0 17px;gap:12px}h1{font-size:clamp(41px,11.4vw,66px)}.mast p{font-size:16px}aside{min-height:50px;margin-bottom:20px}nav{gap:clamp(14px,5.2vw,30px)}button{font-size:14px}#shelves{grid-template-columns:1fr;gap:31px}.caption{padding-top:13px}.by{margin-top:7px;font-size:13px}h2{font-size:25px}output{font-size:9px;letter-spacing:.02em}footer{margin-top:44px;align-items:flex-start;flex-direction:column}}
+@media(max-width:370px){output{display:none}.play{font-size:12px}.brand{font-size:15px}nav{justify-content:space-between;width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body id="top">
+<header>
+<a href="index.html" class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#d7b582" stroke-width="1.45" stroke-linejoin="round"><path d="m24 2 20 11v22L24 46 4 35V13Zm0 44V24L4 13m20 11 20-11M4 20l20 11 20-11M4 27l20 11 20-11M14 7.5l20 11m0-11-20 11"/></svg> The Existentialist’s Rubric</a>
+<a href="index.html" class="play">Turn the cube <span aria-hidden="true">↗</span></a>
+</header>
+<main>
+<div class="mast"><h1>Twenty-six <em>rooms</em></h1><p>Choose a view, then open any room to step inside.</p></div>
+<aside>
+<nav aria-label="Viewing angle">
+<button aria-pressed="true" value="front">Room</button><button aria-pressed="false" value="side">Side</button><button aria-pressed="false" value="high">Aerial</button><button aria-pressed="false" value="low">Below</button>
+</nav><output aria-live="polite">26 rooms</output>
+</aside>
+<section id="shelves" aria-label="Illustrated room index"></section>
+</main>
+<footer><span>The Existentialist’s Rubric &nbsp; · &nbsp; Echo Liu</span><a class="footlink" href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+<script type="application/json" id="books">[{"id":"teacup","name":"In Search of Lost Time","author":"Marcel Proust","below":false,"faces":[1,3,5],"views":{"front":"../images/rooms/teacup-front.webp","side":"../images/rooms/teacup-side.webp","high":"../images/rooms/teacup-high.webp"}},{"id":"usher","name":"The Fall of the House of Usher","author":"Edgar Allan Poe","below":false,"faces":[1],"views":{"front":"../images/rooms/usher-front.webp","side":"../images/rooms/usher-side.webp","high":"../images/rooms/usher-high.webp"}},{"id":"sea","name":"The Call of Cthulhu","author":"H. P. Lovecraft","below":false,"faces":[3],"views":{"front":"../images/rooms/sea-front.webp","side":"../images/rooms/sea-side.webp","high":"../images/rooms/sea-high.webp"}},{"id":"gatsby","name":"The Great Gatsby","author":"F. Scott Fitzgerald","below":true,"faces":[1,6],"views":{"front":"../images/rooms/gatsby-front.webp","side":"../images/rooms/gatsby-side.webp","high":"../images/rooms/gatsby-high.webp","low":"../images/rooms/gatsby-low.webp"}},{"id":"babel","name":"The Library of Babel","author":"Jorge Luis Borges","below":false,"faces":[5],"views":{"front":"../images/rooms/babel-front.webp","side":"../images/rooms/babel-side.webp","high":"../images/rooms/babel-high.webp"}},{"id":"dublin","name":"Ulysses","author":"James Joyce","below":false,"faces":[1,3],"views":{"front":"../images/rooms/dublin-front.webp","side":"../images/rooms/dublin-side.webp","high":"../images/rooms/dublin-high.webp"}},{"id":"vermin","name":"The Metamorphosis","author":"Franz Kafka","below":false,"faces":[1,4,5],"views":{"front":"../images/rooms/vermin-front.webp","side":"../images/rooms/vermin-side.webp","high":"../images/rooms/vermin-high.webp"}},{"id":"macondo","name":"One Hundred Years of Solitude","author":"Gabriel García Márquez","below":false,"faces":[2,5],"views":{"front":"../images/rooms/macondo-front.webp","side":"../images/rooms/macondo-side.webp","high":"../images/rooms/macondo-high.webp"}},{"id":"midnight","name":"The Masque of the Red Death","author":"Edgar Allan Poe","below":true,"faces":[1,3,6],"views":{"front":"../images/rooms/midnight-front.webp","side":"../images/rooms/midnight-side.webp","high":"../images/rooms/midnight-high.webp","low":"../images/rooms/midnight-low.webp"}},{"id":"waiting","name":"Waiting for Godot","author":"Samuel Beckett","below":false,"faces":[2,4,5],"views":{"front":"../images/rooms/waiting-front.webp","side":"../images/rooms/waiting-side.webp","high":"../images/rooms/waiting-high.webp"}},{"id":"heath","name":"Macbeth","author":"William Shakespeare","below":true,"faces":[2,6],"views":{"front":"../images/rooms/heath-front.webp","side":"../images/rooms/heath-side.webp","high":"../images/rooms/heath-high.webp","low":"../images/rooms/heath-low.webp"}},{"id":"citadel","name":"The Castle","author":"Franz Kafka","below":false,"faces":[2,4],"views":{"front":"../images/rooms/citadel-front.webp","side":"../images/rooms/citadel-side.webp","high":"../images/rooms/citadel-high.webp"}},{"id":"carcosa","name":"The King in Yellow","author":"Robert W. Chambers","below":false,"faces":[2,3],"views":{"front":"../images/rooms/carcosa-front.webp","side":"../images/rooms/carcosa-side.webp","high":"../images/rooms/carcosa-high.webp"}},{"id":"law","name":"The Trial","author":"Franz Kafka","below":false,"faces":[1,4],"views":{"front":"../images/rooms/law-front.webp","side":"../images/rooms/law-side.webp","high":"../images/rooms/law-high.webp"}},{"id":"entertainment","name":"Infinite Jest","author":"David Foster Wallace","below":false,"faces":[2,3,5],"views":{"front":"../images/rooms/entertainment-front.webp","side":"../images/rooms/entertainment-side.webp","high":"../images/rooms/entertainment-high.webp"}},{"id":"portrait","name":"The Picture of Dorian Gray","author":"Oscar Wilde","below":true,"faces":[1,4,6],"views":{"front":"../images/rooms/portrait-front.webp","side":"../images/rooms/portrait-side.webp","high":"../images/rooms/portrait-high.webp","low":"../images/rooms/portrait-low.webp"}},{"id":"theatre","name":"Steppenwolf","author":"Hermann Hesse","below":false,"faces":[3,5],"views":{"front":"../images/rooms/theatre-front.webp","side":"../images/rooms/theatre-side.webp","high":"../images/rooms/theatre-high.webp"}},{"id":"wire","name":"Thus Spoke Zarathustra","author":"Friedrich Nietzsche","below":true,"faces":[3,6],"views":{"front":"../images/rooms/wire-front.webp","side":"../images/rooms/wire-side.webp","high":"../images/rooms/wire-high.webp","low":"../images/rooms/wire-low.webp"}},{"id":"orwell","name":"1984","author":"George Orwell","below":false,"faces":[2],"views":{"front":"../images/rooms/orwell-front.webp","side":"../images/rooms/orwell-side.webp","high":"../images/rooms/orwell-high.webp"}},{"id":"fall","name":"Paradise Lost","author":"John Milton","below":true,"faces":[2,3,6],"views":{"front":"../images/rooms/fall-front.webp","side":"../images/rooms/fall-side.webp","high":"../images/rooms/fall-high.webp","low":"../images/rooms/fall-low.webp"}},{"id":"noon","name":"The Outsider","author":"Albert Camus","below":false,"faces":[4],"views":{"front":"../images/rooms/noon-front.webp","side":"../images/rooms/noon-side.webp","high":"../images/rooms/noon-high.webp"}},{"id":"root","name":"Nausea","author":"Jean-Paul Sartre","below":true,"faces":[2,4,6],"views":{"front":"../images/rooms/root-front.webp","side":"../images/rooms/root-side.webp","high":"../images/rooms/root-high.webp","low":"../images/rooms/root-low.webp"}},{"id":"hill","name":"The Myth of Sisyphus","author":"Albert Camus","below":false,"faces":[4,5],"views":{"front":"../images/rooms/hill-front.webp","side":"../images/rooms/hill-side.webp","high":"../images/rooms/hill-high.webp"}},{"id":"tower","name":"The Fountainhead","author":"Ayn Rand","below":false,"faces":[1,5],"views":{"front":"../images/rooms/tower-front.webp","side":"../images/rooms/tower-side.webp","high":"../images/rooms/tower-high.webp"}},{"id":"ford","name":"As I Lay Dying","author":"William Faulkner","below":true,"faces":[4,6],"views":{"front":"../images/rooms/ford-front.webp","side":"../images/rooms/ford-side.webp","high":"../images/rooms/ford-high.webp","low":"../images/rooms/ford-low.webp"}},{"id":"shadows","name":"Plato’s Cave","author":"Plato","below":false,"faces":[6],"views":{"front":"../images/rooms/shadows-front.webp","side":"../images/rooms/shadows-side.webp","high":"../images/rooms/shadows-high.webp"}}]</script>
+<script>
+const entries=JSON.parse(document.getElementById('books').textContent);
+const shelves=document.getElementById('shelves');
+const angles=Array.from(document.querySelectorAll('nav button'));
+const cards=[];
+for(const [i,book] of entries.entries()){
+  const card=document.createElement('article');
+  card.innerHTML='<a><figure><img alt="" width="850" height="595"><span aria-hidden="true">↗</span></figure><div class="caption"><span class="num"></span><h2></h2></div><div class="by"><span class="author"></span><span class="faces"></span></div></a>';
+  card.querySelector('.num').textContent=String(i+1).padStart(2,'0');
+  card.querySelector('h2').textContent=book.name;
+  card.querySelector('.author').textContent=book.author;
+  card.querySelector('.faces').textContent=(book.faces.length===1?'Face ':'Faces ')+book.faces.join(' · ');
+  const a=card.querySelector('a'),img=card.querySelector('img');
+  if(i>5)img.loading='lazy';
+  shelves.appendChild(card);
+  cards.push({book,card,a,img})
+}
+function view(angle){
+  if(!angles.find(b=>b.value===angle))angle='front';
+  for(let b of angles)b.setAttribute('aria-pressed',b.value===angle);
+  let visible=0;
+  for(let {card,book,a,img} of cards){
+    card.hidden=!book.views[angle];
+    if(card.hidden)continue;
+    visible++;
+    a.href='index.html#read='+book.id+(angle==='front'?'':'-'+angle);
+    img.src=book.views[angle];
+  }
+  document.querySelector('output').textContent=visible+' rooms';
+}
+for(const b of angles)b.onclick=()=>{
+  const y=document.querySelector('aside').getBoundingClientRect().top;
+  view(b.value);
+  try{history.replaceState({},'','#'+b.value)}catch{}
+  if(y<4&&b.value==='low')scrollTo(0,0);
+};
+view(location.hash.slice(1));
+addEventListener('hashchange',()=>view(location.hash.slice(1)));
+</script>
+</body>
+</html>
