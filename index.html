@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Echo Liu | Selected Works</title>
+<meta name="description" content="Creative coding by Echo Liu. Explore a cabinet of 26 literary worlds in The Existentialist’s Rubric and turn a crystal with a gesture in The Gem.">
+<meta property="og:image" content="https://echoliu24-cpu.github.io/images/rubric.jpg">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<header><a class="signature" href="#top"><img src="mark.svg" width="36" height="36" alt="">Echo Liu</a><span class="type">Creative coding</span>
+<nav aria-label="Main"><a href="#rubric">The Rubric</a><a href="#gem">The Gem</a><a href="https://github.com/echoliu24-cpu">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main>
+<section id="rubric" aria-labelledby="book-title">
+<div class="feature">
+<div class="text">
+<div class="type label">01 <i></i> Interactive literature</div>
+<h1 id="book-title">The <br>Existentialist’s <br><em>Rubric</em></h1>
+<p>What if you could step inside a sentence? Turn the cabinet to find 26 literary worlds, from the beach in Camus’s <i>The Outsider</i> to the endless shelves of Borges’s library.</p>
+<div class="actions"><a class="enter" href="rubric/index.html">Enter the cabinet <span aria-hidden="true">→</span></a><a class="source" href="https://github.com/echoliu24-cpu/echoliu24-cpu.github.io/tree/main/rubric">View source ↗</a></div>
+</div>
+<a class="art" href="rubric/index.html" aria-label="Open The Existentialist’s Rubric"><img src="images/rubric.jpg" alt="A cube of glowing rooms in black glass, suspended among stars" width="1440" height="1220" fetchpriority="high"></a>
+</div>
+<div class="stills">
+<div class="shelf-heading"><h2 class="type">Inside the cabinet</h2><a href="rubric/rooms.html">Browse all 26 rooms <span aria-hidden="true">↗</span></a></div>
+<div class="gallery">
+<a href="images/usher.jpg"><img src="images/usher.jpg" alt="An isolated Gothic mansion reflected in the dark water at dusk"><span>The Fall of the House of Usher</span><small>Edgar Allan Poe</small></a>
+<a href="images/babel-in.jpg"><img src="images/babel-in.jpg" alt="Two spheres suspended above the readers in a vaulted library"><span>The Library of Babel</span><small>Jorge Luis Borges</small></a>
+<a href="images/gatsby.jpg"><img src="images/gatsby.jpg" alt="A white suit on a pier beneath fireworks, reaching for a green light across the water"><span>The Great Gatsby</span><small>F. Scott Fitzgerald</small></a>
+<a href="images/macondo.jpg"><img src="images/macondo.jpg" alt="Yellow butterflies under a tree in the flooded courtyard of Macondo"><span>One Hundred Years of Solitude</span><small>Gabriel García Márquez</small></a>
+<a href="images/teacup.jpg"><img loading="lazy" src="images/teacup.jpg" alt="A village growing out of tea in a gilded china cup beside a madeleine"><span>In Search of Lost Time</span><small>Marcel Proust</small></a>
+<a href="images/sea.jpg"><img loading="lazy" src="images/sea.jpg" alt="A green eye opens above a tiny trawler at the foot of a sunken temple"><span>The Call of Cthulhu</span><small>H. P. Lovecraft</small></a>
+<a href="images/dublin.jpg"><img loading="lazy" src="images/dublin.jpg" alt="A red tram approaches through the rain on a Dublin street"><span>Ulysses</span><small>James Joyce</small></a>
+<a href="images/midnight.jpg"><img loading="lazy" src="images/midnight.jpg" alt="A figure in scarlet approaches the clock under a ring of coloured arches"><span>The Masque of the Red Death</span><small>Edgar Allan Poe</small></a>
+</div>
+</div>
+</section>
+<section class="feature" id="gem" aria-labelledby="gem-title">
+<div class="text"><div class="type label">02 <i></i> Gesture study</div>
+<h2 id="gem-title">The <em>Gem</em></h2>
+<p>A crystal you can conduct with one hand. Move your palm to shift its colour, pinch to change its size, or drag to watch light travel through the facets.</p>
+<a class="enter" href="https://the-gem-orpin.vercel.app/">Explore The Gem <span aria-hidden="true">↗</span></a>
+</div>
+<a class="art" href="https://the-gem-orpin.vercel.app/" aria-label="Open The Gem"><img src="images/gem.jpg" width="1060" height="850" loading="lazy" alt="A suspended crystal catching silver light"></a>
+</section>
+</main>
+<footer><span>Echo Liu &nbsp; / &nbsp; Selected works</span><a href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Cabinet detail"><button class="close" aria-label="Close image">×</button><img alt=""><div><button class="prev" aria-label="Previous image">←</button><span aria-live="polite"></span><button class="next" aria-label="Next image">→</button></div></dialog>
+<script>
+if (location.protocol === "file:" || ["localhost","127.0.0.1"].includes(location.hostname)) {
+  const source = document.querySelector(".source");
+  source.href = "rubric/index.html"; source.download = "the-existentialists-rubric.html"; source.textContent = "Save source ↓";
+}
+const items = [...document.querySelectorAll('.gallery a')], viewer = document.querySelector('dialog');
+let current = 0;
+function show(i) {
+  current = (i+items.length)%items.length;
+  const item = items[current], img = viewer.querySelector('img');
+  img.src = item.href;
+  img.alt = item.querySelector('img').alt;
+  viewer.querySelector('span').textContent = item.querySelector('span').textContent;
+}
+items.forEach((item,i)=>item.onclick=e=>{
+  if(!viewer.showModal || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault(); show(i); viewer.showModal();
+});
+viewer.querySelector('.close').onclick=()=>viewer.close();
+viewer.querySelector('.prev').onclick=()=>show(current-1);
+viewer.querySelector('.next').onclick=()=>show(current+1);
+viewer.onkeydown=e=>{if(e.key==='ArrowLeft') show(current-1); if(e.key==='ArrowRight') show(current+1)};
+viewer.onclick=e=>{if(e.target===viewer) viewer.close()};
+</script>
+</body>
+</html>
